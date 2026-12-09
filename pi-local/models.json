@@ -11,7 +11,7 @@
         {
           "id": "inkling-2-mini:latest",
           "reasoning": true,
-          "contextWindow": 32768,
+          "contextWindow": 65536,
           "maxTokens": 8192
         }
       ]

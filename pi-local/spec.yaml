@@ -1,7 +1,7 @@
 # syntax=docker/sandbox-kit:3
 schemaVersion: "3"
 kind: mixin
-displayName: Pi
+displayName: Pi (local)
 
 build: |
   FROM scratch
