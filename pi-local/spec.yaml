@@ -6,7 +6,7 @@ displayName: Pi
 build: |
   FROM scratch
   # 設定ファイルは起動時にワークロード側で上書きされるため、退避先に置いて startup フックで配置する
-  COPY --chown=1000:1000 models.json settings.json /usr/local/share/pi-local/
+  COPY --chown=1000:1000 models.json settings.json /usr/local/share/pi/
 
 capabilities:
   - type: com.docker.sandbox/network-policy@1
@@ -18,5 +18,5 @@ capabilities:
   - type: com.docker.sandbox/lifecycle@1
     config:
       startup:
-        - command: [sh, -c, "mkdir -p /home/agent/.pi/agent && cp /usr/local/share/pi-local/models.json /usr/local/share/pi-local/settings.json /home/agent/.pi/agent/"]
-          description: Apply pi-local models.json and settings.json after workload setup
+        - command: [sh, -c, "mkdir -p /home/agent/.pi/agent && cp /usr/local/share/pi/models.json /usr/local/share/pi/settings.json /home/agent/.pi/agent/"]
+          description: Apply pi models.json and settings.json after workload setup
