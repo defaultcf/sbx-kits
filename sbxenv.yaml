@@ -1,0 +1,7 @@
+schemaVersion: "1"
+agent: pi
+workspace: .
+
+kits:
+  - docker.io/sbx/pi:latest
+  - ./pi-local
