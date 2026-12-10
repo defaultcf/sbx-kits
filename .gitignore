@@ -1,0 +1,2 @@
+# マシンごとに scripts/gen-claude-dotfiles.sh で生成する（machineType による出し分けを含む）
+claude-dotfiles/settings.json

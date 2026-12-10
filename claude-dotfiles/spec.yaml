@@ -1,0 +1,19 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Claude Code (dotfiles)
+
+# settings.json と statusline.sh は scripts/gen-claude-dotfiles.sh で chezmoi から生成する。直接編集しないこと。
+# settings.json はマシンごとに生成するものでコミットしていない。使う前に生成しておくこと
+# （このため git+https などリモートからの参照ではビルドできず、ローカルのパスで参照する前提）。
+#
+# settings.json は managed settings として置く。sbx が書く ~/.claude/settings.json（ユーザー設定）とは
+#   - hooks / permissions などのリストは合流する（sbx の hook はそのまま動く）
+#   - model / theme などの単一の値は managed が優先される
+# という関係になるので、起動時にファイルをマージする必要が無い。
+# /etc は root 所有なので、サンドボックス内のエージェントからは書き換えられない。
+build: |
+  FROM scratch
+  COPY settings.json /etc/claude-code/managed-settings.d/50-dotfiles.json
+  # 実行ビットに頼らないよう、statusLine は sh / bash 経由で呼ぶ（Windows で checkout しても動くように）
+  COPY statusline-wrapper.sh statusline.sh /usr/local/share/claude-dotfiles/
